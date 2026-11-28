@@ -1,0 +1,27 @@
+{
+    "name": "Android Circuit Wiring Simulator",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-android.vscode-android",
+                "msjava.java-pack",
+                "vscjava.vscode-java-debug",
+                "redhat.java",
+                "ms-vscode.vscode-json"
+            ],
+            "settings": {}
+        }
+    },
+    "runArgs": [
+        "--cap-add=SYS_PTRACE",
+        "--security-opt", "seccomp=unconfined"
+    ],
+    "features": {
+        "git": "latest"
+    },
+    "postCreateCommand": "bash .devcontainer/setup-android.sh",
+    "remoteUser": "codespace"
+}

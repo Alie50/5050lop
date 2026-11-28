@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Circuit Wiring Simulator</string>
+    <string name="title_simulator">محاكي الدوائر الكهربائية</string>
+    <string name="btn_simulate">تشغيل المحاكاة</string>
+    <string name="btn_stop">إيقاف</string>
+    <string name="btn_clear">مسح الكل</string>
+    <string name="btn_save">حفظ الدائرة</string>
+    <string name="btn_load">تحميل الدائرة</string>
+    <string name="btn_wire">توصيل سلك</string>
+    <string name="lbl_mode">الوضع:</string>
+    <string name="mode_place">إضافة مكونات</string>
+    <string name="mode_wire">توصيل أسلاك</string>
+    <string name="mode_select">تحديد ونقل</string>
+    <string name="lbl_status">الحالة: waiting</string>
+    <string name="status_running">جارٍ التشغيل</string>
+    <string name="status_stopped">متوقف</string>
+    <string name="msg_circuit_complete">الدائرة مغلقة - التيار جارٍ!</string>
+    <string name="msg_circuit_open">الدائرة مفتوحة - لا تيار</string>
+    <string name="tooltip_battery">بطارية (مصدر طاقة)</string>
+    <string name="tooltip_resistor">مقاومة</string>
+    <string name="tooltip_led">لمبة LED</string>
+    <string name="tooltip_switch">مفتاح</string>
+    <string name="tooltip_wire">سلك توصيل</string>
+    <string name="tooltip_ground">تأريض (Ground)</string>
+    <string name="lbl_components">المكونات</string>
+    <string name="action_delete">حذف</string>
+    <string name="about_title">عن التطبيق</string>
+    <string name="about_text">
+        Circuit Wiring Simulator - تطبيق محاكاة الدوائر الكهربائية التعليمي.\n
+        الإصدار 1.0\n
+        بدون تسجيل دخول، بدون مدفوعات، مجاني بالكامل.
+    </string>
+</resources>

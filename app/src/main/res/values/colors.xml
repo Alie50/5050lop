@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#004d40</color>
+    <color name="colorPrimaryDark">#00332e</color>
+    <color name="colorAccent">#ff6f00</color>
+    <color name="bg_canvas">#eceff1</color>
+    <color name="panel_bg">#ffffff</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="wire_color">#37474f</color>
+    <color name="wire_active">#ff6f00</color>
+    <color name="battery_color">#4caf50</color>
+    <color name="resistor_color">#9c27b0</color>
+    <color name="led_off">#78909c</color>
+    <color name="led_on">#ffeb3b</color>
+    <color name="switch_color">#795548</color>
+    <color name="ground_color">#607d8b</color>
+    <color name="selection_border">#2196f3</color>
+    <color name="button_bg">#004d40</color>
+    <color name="button_text">#ffffff</color>
+</resources>

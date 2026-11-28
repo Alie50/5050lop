@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_canvas"
+    tools:context=".MainActivity">
+
+    <!-- Circuit Canvas (main drawing area) -->
+    <com.example.circuitwiringsimulator.CircuitView
+        android:id="@+id/circuitView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="8dp"
+        android:background="@drawable/canvas_border"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBar"
+        app:layout_constraintEnd_toStartOf="@+id/rightPanel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Right Panel: Component Palette -->
+    <LinearLayout
+        android:id="@+id/rightPanel"
+        android:layout_width="120dp"
+        android:layout_height="0dp"
+        android:layout_margin="8dp"
+        android:background="@color/panel_bg"
+        android:orientation="vertical"
+        android:padding="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lbl_components"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/btnComponentBattery"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/tooltip_battery"
+                    android:textSize="11sp"
+                    android:backgroundTint="@color/battery_color"
+                    android:textColor="@color/button_text" />
+
+                <Button
+                    android:id="@+id/btnComponentResistor"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/tooltip_resistor"
+                    android:textSize="11sp"
+                    android:backgroundTint="@color/resistor_color"
+                    android:textColor="@color/button_text" />
+
+                <Button
+                    android:id="@+id/btnComponentLed"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/tooltip_led"
+                    android:textSize="11sp"
+                    android:backgroundTint="@color/led_off"
+                    android:textColor="@color/text_primary" />
+
+                <Button
+                    android:id="@+id/btnComponentSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/tooltip_switch"
+                    android:textSize="11sp"
+                    android:backgroundTint="@color/switch_color"
+                    android:textColor="@color/button_text" />
+
+                <Button
+                    android:id="@+id/btnComponentGround"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/tooltip_ground"
+                    android:textSize="11sp"
+                    android:backgroundTint="@color/ground_color"
+                    android:textColor="@color/button_text" />
+
+                <Button
+                    android:id="@+id/btnComponentWire"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/tooltip_wire"
+                    android:textSize="11sp"
+                    android:backgroundTint="@color/wire_color"
+                    android:textColor="@color/button_text" />
+            </LinearLayout>
+        </ScrollView>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#cccccc"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lbl_mode"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp" />
+
+        <RadioGroup
+            android:id="@+id/modeGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioPlace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_place"
+                android:textColor="@color/text_primary"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/radioWire"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_wire"
+                android:textColor="@color/text_primary" />
+
+            <RadioButton
+                android:id="@+id/radioSelect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_select"
+                android:textColor="@color/text_primary" />
+        </RadioGroup>
+    </LinearLayout>
+
+    <!-- Bottom Toolbar -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@color/panel_bg"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/btnSimulate"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:text="@string/btn_simulate"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/battery_color"
+            android:textColor="@color/button_text" />
+
+        <Button
+            android:id="@+id/btnStop"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:text="@string/btn_stop"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:backgroundTint="#d32f2f"
+            android:textColor="@color/button_text" />
+
+        <Button
+            android:id="@+id/btnWireMode"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:text="@string/btn_wire"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/wire_color"
+            android:textColor="@color/button_text" />
+
+        <Button
+            android:id="@+id/btnClear"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:text="@string/btn_clear"
+            android:textSize="13sp"
+            android:textAllCaps="false"
+            android:backgroundTint="#d32f2f"
+            android:textColor="@color/button_text" />
+    </LinearLayout>
+
+    <!-- Status Bar -->
+    <TextView
+        android:id="@+id/txtStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/lbl_status"
+        android:textSize="12sp"
+        android:textColor="@color/text_secondary"
+        android:padding="4dp"
+        android:background="@color/panel_bg"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Floating Action: Save / Load -->
+    <LinearLayout
+        android:id="@+id/fabRow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_margin="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtStatus">
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="@string/btn_save"
+            android:textSize="11sp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/colorPrimary"
+            android:textColor="@color/button_text" />
+
+        <Button
+            android:id="@+id/btnLoad"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_load"
+            android:textSize="11sp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/colorPrimary"
+            android:textColor="@color/button_text" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
