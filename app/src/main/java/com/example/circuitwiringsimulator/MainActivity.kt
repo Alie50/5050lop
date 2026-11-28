@@ -254,7 +254,7 @@ class MainActivity : AppCompatActivity() {
                         val comp = CircuitComponent(
                             id = obj.getString("id"),
                             type = type,
-                            position = PointF(obj.getFloat("x"), obj.getFloat("y")),
+                            position = PointF(obj.optDouble("x").toFloat(), obj.optDouble("y").toFloat()),
                             state = state,
                             label = obj.optString("label", ""),
                             rotation = obj.toFloat("rotation"),
@@ -268,8 +268,8 @@ class MainActivity : AppCompatActivity() {
                         val obj = wiresArray.getJSONObject(i)
                         val wire = CircuitWire(
                             id = obj.getString("id"),
-                            start = PointF(obj.getFloat("startX"), obj.getFloat("startY")),
-                            end = PointF(obj.getFloat("endX"), obj.getFloat("endY")),
+                            start = PointF(obj.optDouble("startX").toFloat(), obj.optDouble("startY").toFloat()),
+                            end = PointF(obj.optDouble("endX").toFloat(), obj.optDouble("endY").toFloat()),
                             connectedComponentId = if (obj.isNull("connectedComponentId")) null else obj.getString("connectedComponentId")
                         )
                         newWires.add(wire)
