@@ -3,6 +3,7 @@ package com.example.circuitwiringsimulator
 import android.Manifest
 import android.content.ContentValues
 import android.content.Intent
+import android.graphics.PointF
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
@@ -231,11 +232,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadCircuit() {
-        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-            addCategory(Intent.CATEGORY_OPENABLE)
-            setType("application/json")
-        }
-        activityResultLauncher.launch(intent)
+        activityResultLauncher.launch(arrayOf("application/json"))
     }
 
     private val activityResultLauncher =

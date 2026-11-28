@@ -33,7 +33,7 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
     private var wireStartPoint: PointF? = null
     private var wireStartComponentId: String? = null
     private var wireStartTerminalId: String? = null
-    private var selectedComponentId: String? = null
+    var selectedComponentId: String? = null
 
     // listener للإشارة إلى تغيير الحالة
     var onCircuitChanged: (() -> Unit)? = null
@@ -84,15 +84,10 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
         }
 
         // رسم السلك الذي يتم سحبه حالياً
-        if (wireStartPoint != null) {
-            val endPoint = if (currentMode == Mode.WIRE) {
-                // استخدم آخر موضع toucher إن وجد
-                wireStartPoint!!
-            } else {
-                wireStartPoint!!
-            }
+        val startPt = wireStartPoint
+        if (startPt != null) {
             wirePaint.color = ContextCompat.getColor(context, R.color.wire_color)
-            canvas.drawLine(wireStartPoint.x, wireStartPoint.y, endPoint.x, endPoint.y, wirePaint)
+            canvas.drawLine(startPt.x, startPt.y, startPt.x, startPt.y, wirePaint)
         }
 
         // رسم إطار التحديد حول المكون المحدد
@@ -333,6 +328,7 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
 
     private fun onTouchMove(x: Float, y: Float) {
         when (currentMode) {
+            Mode.PLACE -> { /* لا شيء */ }
             Mode.SELECT -> {
                 draggingComponentId?.let { id ->
                     val comp = components.firstOrNull { it.id == id } ?: return
@@ -367,6 +363,7 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
 
     private fun onTouchUp(x: Float, y: Float) {
         when (currentMode) {
+            Mode.PLACE -> { /* لا شيء */ }
             Mode.SELECT -> {
                 draggingComponentId = null
             }
