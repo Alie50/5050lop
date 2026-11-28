@@ -430,7 +430,7 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
         resetStates()
         invalidate()
         onCircuitChanged?.invoke()
-        onStatusUpdate?.invoke(getString(R.string.status_stopped))
+        onStatusUpdate?.invoke(context.resources.getString(R.string.status_stopped))
     }
 
     fun resetStates() {
@@ -451,10 +451,10 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
         isSimulating = !isSimulating
         if (isSimulating) {
             runSimulation()
-            onStatusUpdate?.invoke(getString(R.string.status_running))
+            onStatusUpdate?.invoke(context.resources.getString(R.string.status_running))
         } else {
             resetStates()
-            onStatusUpdate?.invoke(getString(R.string.status_stopped))
+            onStatusUpdate?.invoke(context.resources.getString(R.string.status_stopped))
         }
         invalidate()
     }
@@ -465,7 +465,7 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
         // العثور على البطاريات
         val batteries = components.filter { it.type == ComponentType.BATTERY }
         if (batteries.isEmpty()) {
-            onStatusUpdate?.invoke(getString(R.string.msg_circuit_open))
+            onStatusUpdate?.invoke(context.resources.getString(R.string.msg_circuit_open))
             return
         }
 
@@ -508,19 +508,15 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
         }.toMutableList()
 
         val hasLedOn = components.any { c -> c.type == ComponentType.LED && c.state == ComponentState.ON }
-        onStatusUpdate?.invoke(if (hasLedOn) getString(R.string.msg_circuit_complete) else getString(R.string.msg_circuit_open))
+        onStatusUpdate?.invoke(if (hasLedOn) context.resources.getString(R.string.msg_circuit_complete) else context.resources.getString(R.string.msg_circuit_open))
     }
 
     private fun typeLabel(type: ComponentType): String = when (type) {
-        ComponentType.BATTERY -> getString(R.string.tooltip_battery)
-        ComponentType.RESISTOR -> getString(R.string.tooltip_resistor)
-        ComponentType.LED -> getString(R.string.tooltip_led)
-        ComponentType.SWITCH -> getString(R.string.tooltip_switch)
-        ComponentType.GROUND -> getString(R.string.tooltip_ground)
-        ComponentType.WIRE -> getString(R.string.tooltip_wire)
-    }
-
-    private fun getString(id: Int): String {
-        return context.resources.getString(id)
+        ComponentType.BATTERY -> context.resources.getString(R.string.tooltip_battery)
+        ComponentType.RESISTOR -> context.resources.getString(R.string.tooltip_resistor)
+        ComponentType.LED -> context.resources.getString(R.string.tooltip_led)
+        ComponentType.SWITCH -> context.resources.getString(R.string.tooltip_switch)
+        ComponentType.GROUND -> context.resources.getString(R.string.tooltip_ground)
+        ComponentType.WIRE -> context.resources.getString(R.string.tooltip_wire)
     }
 }
