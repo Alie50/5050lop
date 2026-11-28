@@ -31,6 +31,7 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
     private var draggingComponentId: String? = null
     private var dragOffset = PointF()
     private var wireStartPoint: PointF? = null
+    private var wireEndPoint: PointF? = null
     private var wireStartComponentId: String? = null
     private var wireStartTerminalId: String? = null
     var selectedComponentId: String? = null
@@ -85,9 +86,10 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
 
         // رسم السلك الذي يتم سحبه حالياً
         val startPt = wireStartPoint
-        if (startPt != null) {
+        val endPt = wireEndPoint
+        if (startPt != null && endPt != null) {
             wirePaint.color = ContextCompat.getColor(context, R.color.wire_color)
-            canvas.drawLine(startPt.x, startPt.y, startPt.x, startPt.y, wirePaint)
+            canvas.drawLine(startPt.x, startPt.y, endPt.x, endPt.y, wirePaint)
         }
 
         // رسم إطار التحديد حول المكون المحدد
@@ -316,9 +318,11 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
                     // بدء سلك من مكون
                     wireStartComponentId = tapped.id
                     wireStartPoint = PointF(tapped.position.x, tapped.position.y)
+                    wireEndPoint = PointF(tapped.position.x, tapped.position.y)
                     draggingComponentId = null
                 } else {
                     wireStartPoint = PointF(x, y)
+                    wireEndPoint = PointF(x, y)
                     wireStartComponentId = null
                 }
                 draggingComponentId = null
@@ -353,8 +357,9 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
                 }
             }
             Mode.WIRE -> {
-                if (wireStartPoint != null) {
-                    wireStartPoint!!.set(x, y)
+                val endPt = wireEndPoint
+                if (endPt != null) {
+                    endPt.set(x, y)
                     invalidate()
                 }
             }
@@ -373,10 +378,13 @@ class CircuitView(context: Context, attrs: AttributeSet?) : View(context, attrs)
                     comp.id != wireStartComponentId &&
                     Math.hypot((comp.position.x - x).toDouble(), (comp.position.y - y).toDouble()) < comp.size.x / 2 + 15
                 }
-                if (target != null && wireStartPoint != null) {
-                    addWire(wireStartPoint!!, PointF(target.position.x, target.position.y), target.id)
+                val startPt = wireStartPoint
+                val endPt = wireEndPoint
+                if (target != null && startPt != null && endPt != null) {
+                    addWire(startPt, PointF(target.position.x, target.position.y), target.id)
                 }
                 wireStartPoint = null
+                wireEndPoint = null
                 wireStartComponentId = null
                 invalidate()
                 onCircuitChanged?.invoke()
